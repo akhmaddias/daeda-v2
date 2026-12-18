@@ -1,0 +1,15 @@
+[
+  {
+    "id": "sample-soup",
+    "name": "Sample soup",
+    "active": true,
+    "priceFull": 1200,
+    "priceHalf": 700
+  },
+  {
+    "id": "sample-hidden",
+    "name": "Sample inactive dish",
+    "active": false,
+    "priceFull": 900
+  }
+]
