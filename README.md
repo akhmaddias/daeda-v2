@@ -1,12 +1,12 @@
 # Daeda v2
 
-Step 1 establishes the Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, and Firebase baseline. See the [legacy inventory](docs/legacy-inventory.md) before importing catalog data.
+Daeda v2 uses Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, and Firebase. See the [legacy inventory](docs/legacy-inventory.md) for the source behavior and the [catalog migration runbook](docs/catalog-migration.md) to rehearse an import locally.
 
 ## Local development
 
 Use Node.js 24, npm 11, and Java 21. Run `npm ci`, then `npm run dev`. The local shell is available at `http://localhost:3000` by default.
 
-Run `npm run emulators` in a separate terminal for local Auth, Firestore, and Storage. The Emulator UI is at `http://127.0.0.1:4000`. The scripts always target `demo-daeda-v2`, which needs no cloud project or account. `npm run test:emulators` starts a disposable Firestore emulator, seeds synthetic catalog records, checks read/write rules, and shuts down.
+Run `npm run emulators` in a separate terminal for local Auth, Firestore, and Storage. The Emulator UI is at `http://127.0.0.1:4000`. The scripts always target `demo-daeda-v2`, which needs no cloud project or account. `npm run test:emulators` starts a disposable Firestore emulator, rehearses the import with synthetic records, checks catalog and delivery permissions, and shuts down.
 
 ## CI and cloud staging
 

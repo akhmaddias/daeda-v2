@@ -1,15 +1,19 @@
-[
-  {
-    "id": "sample-soup",
-    "name": "Sample soup",
-    "active": true,
-    "priceFull": 1200,
-    "priceHalf": 700
-  },
-  {
-    "id": "sample-hidden",
-    "name": "Sample inactive dish",
-    "active": false,
-    "priceFull": 900
-  }
-]
+{
+  "menu": [
+    {
+      "name": "Sample main dish",
+      "category": "Вторые блюда",
+      "priceFull": "1200",
+      "priceHalf": 700,
+      "image": "https://firebasestorage.googleapis.com/v0/b/canteen-581c0.appspot.com/o/sample.png?alt=media",
+      "saturday": true,
+      "addons": ["Sample garnish"],
+      "kitchen1": true,
+      "kitchen2": true
+    },
+    null,
+    { "name": "Sample garnish", "category": "Гарниры", "priceFull": 300 },
+    { "name": "Sample inactive dish", "category": "Первые блюда", "priceFull": 900 }
+  ],
+  "deliveryTime": { "setTime": "12:30–14:00" }
+}
