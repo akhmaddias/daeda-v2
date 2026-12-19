@@ -4,9 +4,9 @@ Daeda v2 uses Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, and Firebase.
 
 ## Local development
 
-Use Node.js 24, npm 11, and Java 21 with the pinned Firebase CLI. Run `npm ci` and `npm ci --prefix functions`, then `npm run dev`. The storefront is available at `http://localhost:3000` by default.
+Use Node.js 24 and npm 11. Run `npm ci` and `npm ci --prefix functions`, then `npm run dev`. The storefront is available at `http://localhost:3000` by default.
 
-Run `npm run emulators` in a separate terminal for local Auth, Firestore, Storage, and Functions. The Emulator UI is at `http://127.0.0.1:4000`. The scripts target `demo-daeda-v2`, which needs no cloud project or account. `npm run test:emulators` uses disposable emulators and synthetic records to test the import, catalog and image permissions, checkout validation, and order retries.
+Firebase CLI 16 requires Java 25 or later for the emulators. Run `npm run emulators` in a separate terminal for local Auth, Firestore, Storage, and Functions. The Emulator UI is at `http://127.0.0.1:4000`. The scripts target `demo-daeda-v2`, which needs no cloud project or account. `npm run test:emulators` uses disposable emulators and synthetic records to test the import, catalog and image permissions, checkout validation, and order retries.
 
 To browse the migrated menu, keep the emulators running and import a snapshot into the same Firestore instance. Use an absolute path to a snapshot from the [catalog migration runbook](docs/catalog-migration.md).
 
