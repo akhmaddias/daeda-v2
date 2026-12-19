@@ -12,11 +12,14 @@ This inventory comes from the legacy source. A live inventory requires a read-on
 
 ## Existing routes
 
-The deployed Vue router uses hash URLs. Preserve old shared links from `#/menu`, `#/menu-week`, `#/delivery`, and `#/contacts`. Hash fragments need client-side handling because browsers omit them from HTTP requests.
+The deployed Vue router uses hash URLs. The storefront resolves legacy fragments in the browser because fragments are omitted from HTTP requests. Direct aliases also work for the old menu, weekly menu, delivery, contacts, and about URLs.
 
 | Legacy route | Planned destination |
 | --- | --- |
-| `/`, `/menu`, `/menu-week` | `/menu` with a weekly view |
-| `/delivery`, `/contacts` | `/delivery` with contact information |
-| `/about` | Removed from navigation |
-| `/cart`, `/admin`, `/login`, `/korp-eda`, `/snacks` | Carry forward |
+| `/`, `/menu` | Daily menu |
+| `/menu-week` | `/menu?view=week` |
+| `/delivery` | Delivery information and contacts |
+| `/contacts` | `/delivery#contacts` |
+| `/about` | `/menu` |
+| `/cart`, `/korp-eda`, `/snacks` | Same paths on the storefront |
+| `/admin`, `/login` | Staff menu tools and sign-in when the v2 Firebase project is configured |

@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { weekdays } from '../lib/menu-schedule.mts';
+import { weekdays } from '../lib/menu-schedule.mjs';
 
 function isRecord(value) {
   return value !== null && typeof value === 'object' && !Array.isArray(value);

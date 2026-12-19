@@ -15,9 +15,11 @@ service cloud.firestore {
 
     match /settings/delivery {
       allow read: if true;
+      allow create: if isAdmin() && request.resource.data.keys().hasOnly(['setTime'])
+        && request.resource.data.setTime is string && request.resource.data.setTime.size() <= 200;
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['setTime'])
-        && request.resource.data.setTime is string;
+        && request.resource.data.setTime is string && request.resource.data.setTime.size() <= 200;
     }
   }
 }

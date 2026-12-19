@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { assertFails, assertSucceeds, initializeTestEnvironment } from '@firebase/rules-unit-testing';
 import { collection, doc, getDoc, getDocs, query, setDoc, updateDoc, where } from 'firebase/firestore';
-import { getMenuDayOptions } from '../lib/menu-schedule.mts';
+import { getMenuDayOptions } from '../lib/menu-schedule.mjs';
 import { demoProject, importCatalog } from '../scripts/import-catalog.mjs';
 import { checkLegacyImages, normalizeCatalog } from '../scripts/legacy-catalog.mjs';
 

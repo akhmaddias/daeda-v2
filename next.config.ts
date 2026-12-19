@@ -1,17 +1,16 @@
 import type { NextConfig } from "next";
+import { legacyRedirects } from "./lib/legacy-routes";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async redirects() {
+    return Object.entries(legacyRedirects).map(([source, destination]) => ({
+      source,
+      destination,
+      permanent: true,
+    }));
+  },
   cacheComponents: true,
   partialPrefetching: true,
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
 };
 
 export default nextConfig;
