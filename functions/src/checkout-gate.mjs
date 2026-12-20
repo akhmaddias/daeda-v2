@@ -1,8 +1,7 @@
-const legacyProject = 'canteen-581c0';
+export const cloudStagingProject = 'daeda-v2-staging';
 
 /** @param {string | undefined} project @param {string | undefined} stagingProject */
 export function isStagingCheckout(project, stagingProject, emulator = false) {
-  return emulator ? project === 'demo-daeda-v2' : Boolean(
-    project && !project.startsWith('demo-') && project !== legacyProject && project === stagingProject,
-  );
+  return emulator ? project === 'demo-daeda-v2' :
+    project === cloudStagingProject && stagingProject === cloudStagingProject;
 }

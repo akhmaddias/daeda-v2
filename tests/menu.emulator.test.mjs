@@ -1,15 +1,20 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import test from 'node:test';
 import { assertFails, assertSucceeds, initializeTestEnvironment } from '@firebase/rules-unit-testing';
 import { collection, doc, getDoc, getDocs, query, setDoc, updateDoc, where } from 'firebase/firestore';
 import { getMenuDayOptions } from '../lib/menu-schedule.mjs';
+import { verifyOrInitializeCatalog } from '../functions/scripts/staging-catalog.mjs';
 import { demoProject, importCatalog } from '../scripts/import-catalog.mjs';
 import { checkLegacyImages, normalizeCatalog } from '../scripts/legacy-catalog.mjs';
 
 const snapshot = JSON.parse(readFileSync(new URL('./fixtures/menu.json', import.meta.url), 'utf8'));
 const catalog = normalizeCatalog(snapshot);
 const [main, garnish, hidden] = catalog.items;
+const require = createRequire(new URL('../functions/package.json', import.meta.url));
+const { initializeApp: initializeAdmin, deleteApp: deleteAdmin } = require('firebase-admin/app');
+const { getFirestore: adminFirestore } = require('firebase-admin/firestore');
 
 test('legacy dish IDs survive reorder, sparse keys, and price edits', () => {
   const [dish, , side, inactive] = snapshot.menu;
@@ -53,6 +58,16 @@ test('imports twice and verifies public, staff, and admin access', async (t) => 
   if (!process.env.FIRESTORE_EMULATOR_HOST || process.env.GCLOUD_PROJECT !== demoProject) {
     throw new Error('Run this test through npm run test:emulators.');
   }
+
+  const admin = initializeAdmin({ projectId: demoProject }, 'staging-catalog-test');
+  t.after(() => deleteAdmin(admin));
+  const stagingDb = adminFirestore(admin);
+  await assert.rejects(verifyOrInitializeCatalog(stagingDb, catalog), /differs/);
+  assert.equal((await verifyOrInitializeCatalog(stagingDb, catalog, true)).imported, true);
+  assert.equal((await verifyOrInitializeCatalog(stagingDb, catalog, true)).imported, false);
+  const changed = { ...catalog, delivery: { setTime: '15:00' } };
+  await assert.rejects(verifyOrInitializeCatalog(stagingDb, changed, true), /delivery setting differs/);
+  assert.equal((await verifyOrInitializeCatalog(stagingDb, catalog)).deliverySettingMatched, true);
 
   assert.equal(await importCatalog(catalog), 3);
   assert.equal(await importCatalog(catalog), 3);

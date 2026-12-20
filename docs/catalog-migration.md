@@ -14,7 +14,7 @@ npx firebase emulators:exec --project demo-daeda-v2 --only firestore \
 
 The image check requests each distinct legacy download URL from the Storage bucket and checks the HTTP response and content type. It reports failures by dish ID and exits with an error if a configured image is unavailable. Keep the original URLs for this rehearsal. An empty image field indicates a dish needs the storefront's fallback image.
 
-On December 18, 2026, two imports of the same live export each matched all 401 source dishes and the saved delivery setting. The catalog contained 520 add-on links. All 161 distinct image URLs served image content, covering 162 dishes. The other 239 dishes had no image URL in the legacy export.
+On December 18, 2026, two imports of the same live export each matched all 401 source dishes and the saved delivery setting. The catalog contained 520 add-on links. All 161 distinct image URLs served image content, covering 162 dishes. The other 239 dishes had no image URL in the legacy export. See the [staging runbook](staging-and-rollback.md) for the December 19 cloud import and verification.
 
 ## Firestore data
 

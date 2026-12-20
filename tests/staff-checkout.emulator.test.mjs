@@ -25,10 +25,11 @@ function emulatorAddress(variable, fallback) {
 }
 
 test('checkout gate requires the matching staging project or the demo emulator', () => {
-  assert.equal(isStagingCheckout('daeda-staging', undefined), false);
+  assert.equal(isStagingCheckout('daeda-v2-staging', undefined), false);
   assert.equal(isStagingCheckout('canteen-581c0', 'canteen-581c0'), false);
-  assert.equal(isStagingCheckout('daeda-production', 'daeda-staging'), false);
-  assert.equal(isStagingCheckout('daeda-staging', 'daeda-staging'), true);
+  assert.equal(isStagingCheckout('daeda-production', 'daeda-v2-staging'), false);
+  assert.equal(isStagingCheckout('daeda-production', 'daeda-production'), false);
+  assert.equal(isStagingCheckout('daeda-v2-staging', 'daeda-v2-staging'), true);
   assert.equal(isStagingCheckout('demo-daeda-v2', undefined, true), true);
 });
 
