@@ -1,6 +1,6 @@
 # Staging and rollback
 
-The isolated staging project is `daeda-v2-staging` on Spark. Its default Firestore database is in `us-central1`. Use the `Daeda v2 Staging` Firebase web app for staging configuration. Keep the legacy site's project `canteen-581c0` and public domains outside staging operations. [Staging project](https://console.firebase.google.com/project/daeda-v2-staging/overview)
+The isolated staging project is `daeda-v2-staging` on Blaze. Its default Firestore database is in `us-central1`. Use the `Daeda v2 Staging` Firebase web app for staging configuration. Keep the legacy site's project `canteen-581c0` and public domains outside staging operations. [Staging project](https://console.firebase.google.com/project/daeda-v2-staging/overview)
 
 ## Rehearse the migration
 
@@ -33,13 +33,13 @@ The Firebase Security Rules test API passed ten cases with guest, customer, staf
 
 Run `npm run test:emulators` for local permission, availability, Storage upload, and checkout checks. Use synthetic accounts and contact details for cloud rehearsals. Keep the same request ID for a retry and record the resulting Firestore receipt ID as evidence.
 
-## Hosted staging after Blaze is authorized
+## Hosted staging
 
-App Hosting, Cloud Functions deployment, and Cloud Storage provisioning require Blaze. Spark can host the staging Firestore and web app configuration. It cannot run the hosted Next.js storefront and checkout stack. Keep public traffic on the legacy site during this work. [App Hosting setup](https://firebase.google.com/docs/app-hosting/get-started) · [Cloud Storage requirements](https://firebase.google.com/docs/storage/web/start)
+The `daeda-staging` App Hosting backend deploys from local source. Review and test the GitHub `staging` branch before rolling it out. The preview uses the username `staging` and the password stored in Secret Manager under `daeda-staging-preview-password`. Grant password access only to authorized reviewers. Firebase Auth still requires its own account for staff editing and checkout. Staging self-registration is disabled. [Preview](https://daeda-staging--daeda-v2-staging.us-central1.hosted.app) · [App Hosting backend](https://console.firebase.google.com/project/daeda-v2-staging/apphosting)
 
 1. Enable Email/Password sign-in for staging and create synthetic accounts. Assign `role: "staff"` or `role: "admin"` only to the corresponding test accounts. Give the checkout tester the separate `checkoutTester: true` claim.
 2. Provision Cloud Storage and deploy Functions and Storage rules with the explicit target `--project daeda-v2-staging`. Set `DAEDA_CHECKOUT_STAGING_PROJECT_ID=daeda-v2-staging` in `functions/.env.daeda-v2-staging` for the test callable. If the bucket differs from the default, set `DAEDA_FIREBASE_STORAGE_BUCKET` to the same value in Functions and the storefront. Verify the project ID and credentials before deployment.
-3. Create the App Hosting backend using the staging web app. Use a private staging branch in a separate GitHub repository, or deploy local source directly to App Hosting. Set the staging project's web app values as `DAEDA_FIREBASE_PROJECT_ID` and `DAEDA_FIREBASE_API_KEY` at runtime. Set `DAEDA_CHECKOUT_STAGING_PROJECT_ID=daeda-v2-staging` in the storefront environment. Restrict preview access before sharing the URL with testers. [App Hosting environment variables](https://firebase.google.com/docs/app-hosting/configure) · [Deploy from local source](https://firebase.google.com/docs/app-hosting/alt-deploy)
+3. From the reviewed staging revision, run `npx firebase deploy --only apphosting:daeda-staging --project daeda-v2-staging`. The checked-in `apphosting.yaml` points to the staging project and Secret Manager references. [App Hosting environment variables](https://firebase.google.com/docs/app-hosting/configure) · [Deploy from local source](https://firebase.google.com/docs/app-hosting/alt-deploy)
 4. Verify the hosted role and checkout workflow from the staging URL. Keep public v2 checkout disabled until the ps.kz handoff is approved.
 
 ## Rollback

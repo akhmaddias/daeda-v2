@@ -1,4 +1,9 @@
 {
+  "apphosting": {
+    "backendId": "daeda-staging",
+    "rootDir": ".",
+    "ignore": [".git", ".next", ".firebase", "node_modules", "functions/node_modules", "functions/lib", "tests", "docs", "**/.env*", "**/*debug*.log", "**/*.tsbuildinfo"]
+  },
   "firestore": { "rules": "firestore.rules" },
   "storage": { "rules": "storage.rules" },
   "functions": {

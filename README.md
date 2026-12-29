@@ -37,4 +37,4 @@ Sign in through `/login` for catalog editing. `staff` can update schedules, kitc
 
 GitHub Actions runs install, lint, TypeScript, production build, and emulator tests. The workflow runs after this repository is pushed to GitHub. No Firebase credentials are required for CI.
 
-The Spark project `daeda-v2-staging` holds the migrated staging catalog. See the [staging and rollback runbook](docs/staging-and-rollback.md) for migration verification, permissions, and cutover procedures. App Hosting, hosted checkout, and Cloud Storage can be added to this isolated project when Blaze billing is authorized. Use the emulators for full checkout rehearsals in the meantime.
+The Blaze project `daeda-v2-staging` holds the migrated staging catalog. Its password-protected App Hosting preview uses separate Auth, Firestore, Storage, and Functions. See the [staging and rollback runbook](docs/staging-and-rollback.md) for deploying a revision and rehearsing checkout.

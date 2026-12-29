@@ -1,0 +1,22 @@
+runConfig:
+  minInstances: 0
+  maxInstances: 2
+
+env:
+  - variable: DAEDA_STAGING_PREVIEW_PASSWORD
+    secret: daeda-staging-preview-password
+    availability: [RUNTIME]
+  - variable: DAEDA_FIREBASE_PROJECT_ID
+    value: daeda-v2-staging
+    availability: [ RUNTIME ]
+  - variable: DAEDA_FIREBASE_API_KEY
+    secret: daeda-staging-web-api-key
+    availability: [ RUNTIME ]
+  - variable: DAEDA_FIREBASE_STORAGE_BUCKET
+    value: daeda-v2-staging.firebasestorage.app
+    availability: [ RUNTIME ]
+  - variable: DAEDA_CHECKOUT_STAGING_PROJECT_ID
+    value: daeda-v2-staging
+    availability: [ RUNTIME ]
+  - variable: DAEDA_STAGING_WEB_API_KEY
+    secret: daeda-staging-web-api-key
